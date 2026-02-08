@@ -1,0 +1,507 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@250;400;500;700&family=Josefin+Sans:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(0 0% 0%);
+  --color-foreground: hsl(0 0% 100%);
+
+  --color-card: hsl(0 0% 9%);
+  --color-card-foreground: hsl(0 0% 100%);
+  --color-card-secondary: hsl(0 0% 18%);
+
+  --color-primary: hsl(54 100% 52%);
+  --color-secondary: hsl(240 100% 50%);
+
+  --color-muted: hsl(0 0% 9%);
+  --color-muted-foreground: hsl(0 0% 47%);
+
+  --color-border: hsl(0 0% 20%);
+  
+  --font-body: "Montserrat", sans-serif;
+  --font-logo: "Josefin Sans", sans-serif;
+
+}
+:root {
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 64px;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--color-background);
+    overflow-x: hidden;
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .container-mky {
+    @apply w-full mx-auto px-6;
+  }
+
+  .section-padding {
+    @apply py-14 px-1;
+  }
+
+  .accent-dot, 
+  .accent-dot-yellow, 
+  .accent-dot-blue {
+    @apply inline-block w-7 h-7 md:w-8 md:h-8 rounded-full shrink-0;
+  }
+
+  .accent-dot-yellow { @apply bg-primary; }
+  .accent-dot-blue { @apply bg-secondary; }
+
+  
+   .methdology-section {
+    @apply z-200 min-h-screen relative w-full bg-background  my-10 px-5 md:px-10 ;
+  }
+  .methodology-card, 
+  .methodology-card-alt {
+    @apply rounded-2xl p-6 flex flex-col lg:flex-row gap-6 border border-white/5;
+  }
+
+  .methodology-card { @apply bg-card; }
+  .methodology-card-alt { @apply bg-card-secondary; }
+
+  .service-row {
+    @apply flex flex-col lg:flex-row justify-between items-end gap-8 pb-8 border-b border-white/10;
+  }
+  
+  .main {
+    @apply min-h-screen bg-background text-foreground;
+  }
+
+   .team-section {
+    @apply z-200 flex min-h-screen max-w-screen overflow-hidden bg-background my-10 px-5 md:px-10 ;
+  }
+
+   .vertical-line {
+    @apply hidden;
+  }
+
+   .line-group {
+    @apply hidden absolute w-1/4 h-7 pointer-events-none;
+  }
+
+  .line-group .dot {
+    @apply absolute w-7 h-7 rounded-full z-[100];
+    left: 0.5rem;  
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .line-group .line {
+    @apply absolute h-0 border-t border-white;
+    left: 2.5rem;
+    top: 50%;
+    transform-origin: left center;
+    transform: translateY(-50%);
+    width: 14rem;  
+  }
+
+  .line-group.mirrored {
+    transform: scaleX(-1);
+  }
+
+   .team-cards-container {
+    @apply flex flex-col gap-10 md:gap-15   mx-auto;
+  }
+
+   .team-column {
+    @apply flex flex-col gap-15 md:gap-20;
+  }
+
+   .team-card {
+    @apply flex flex-col items-start p-5 md:p-6 gap-4 bg-card rounded-2xl border border-white/5 w-full;
+  }
+
+  .team-card-content {
+    @apply flex flex-col items-center gap-4 w-full;
+  }
+
+  .team-title-row {
+    @apply flex flex-col md:flex-row items-center justify-center gap-3 md:gap-2 w-full;
+  }
+
+  .card-dot {
+    @apply w-7 h-7 rounded-full flex-shrink-0;
+  }
+
+  .team-title {
+    @apply font-normal text-2xl md:text-[28px] lg:text-[32px] text-foreground leading-[105%] text-center;
+  }
+
+  .team-description {
+    @apply w-full font-normal text-sm md:text-[15px] lg:text-base text-muted-foreground leading-[120%] md:leading-[115%] lg:leading-[105%] text-center;
+  }
+
+   
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .team-section {
+   
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg, 40px);
+  }
+
+ 
+   .line-group {
+    display: none;
+  }
+
+  .line-group .dot {
+    display: none;
+  }
+
+  .line-group .line {
+    display: none; 
+  }
+
+  .line-group.mirrored {
+    display: none;
+  }
+
+  .team-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-xl, 60px);
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .team-column {
+    display: flex;
+    flex-direction: column;
+    /* gap: var(--spacing-2xl, 80px); */
+  }
+
+  .team-card {
+    padding: var(--spacing-lg, 24px);
+    
+    
+    margin: 0 auto;
+    background: #181818;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+  }
+
+  .team-title {
+    font-size: clamp(1.5rem, 2.5vw, 1.75rem); /* Responsive font */
+  }
+
+  .team-description {
+    font-size: clamp(0.875rem, 1.5vw, 0.938rem);
+    line-height: 1.4;
+  }
+
+  /* Remove all absolute positioning for tablet */
+  .accounts-team-card,
+  .strategy-team-card,
+  .tech-team-card,
+  .leadership-team-card,
+  .creative-team-card,
+  .media-team-card {
+    /* position: static !important; */
+    display: block;
+    left: auto !important;
+    top: auto !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  /* Remove fixed widths for content areas */
+  .team-card-content,
+  .team-title-row,
+  .team-title,
+  .team-description {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Remove fixed heights for descriptions */
+  .accounts-team-card .team-description,
+  .strategy-team-card .team-description,
+  .tech-team-card .team-description,
+  .leadership-team-card .team-description,
+  .creative-team-card .team-description,
+  .media-team-card .team-description {
+    height: auto !important;
+    min-height: fit-content;
+    display: block;
+  }
+}
+
+/* Desktop responsive styles (1024px and up) */
+@media (min-width: 1024px) {
+  .team-section {
+    width: min(100%, 1440px); /* Max width 1440px, but responsive */
+    height: auto; /* Remove fixed height */
+    min-height: auto;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* Use viewport-relative positioning for decorative elements */
+  .vertical-line {
+    display: block;
+    position: absolute;
+    width: 0px;
+    height: clamp(400px, 40vw, 772px); /* Responsive height */
+    left: 50%; /* Center it */
+    transform: translateX(-50%);
+    top: clamp(100px, 15vh, 200px);
+    border: 1px solid #FFFFFF;
+  }
+
+  /* Responsive line groups using viewport units */
+  .line-group {
+    display: block;
+    position: absolute;
+    width: clamp(200px, 25vw, 341px);
+    height: clamp(20px, 2vw, 28px);
+  }
+
+  /* Reverse horizontal lines direction on desktop only */
+  .line-group .line {
+    transform: translateY(-50%) scaleX(-1);
+    transform-origin: left center;
+  }
+
+  /* Remove additional mirroring on mirrored groups so lines are flipped once */
+  .line-group.mirrored {
+    transform: none;
+  }
+
+  /* Position line groups relative to viewport */
+  .line-group-1 { 
+    left: clamp(200px, 20vw, 378px); 
+    top: clamp(100px, 15vh, 1214.71px); 
+  }
+  .line-group-2 { 
+    left: clamp(200px, 20vw, 378px); 
+    top: clamp(250px, 25vh, 1571.71px); 
+  }
+  .line-group-3 { 
+    left: clamp(200px, 20vw, 378px); 
+    top: clamp(400px, 40vh, 1877.71px); 
+  }
+  .line-group-4 { 
+    right: clamp(200px, 20vw, 378px); /* Use right for consistency */
+    top: clamp(150px, 18vh, 1323.71px); 
+  }
+  .line-group-5 { 
+    right: clamp(200px, 20vw, 378px); 
+    top: clamp(300px, 30vh, 1663.71px); 
+  }
+  .line-group-6 { 
+    right: clamp(200px, 20vw, 378px); 
+    top: clamp(450px, 45vh, 1986.71px); 
+  }
+
+  .team-cards-container {
+    display: flex;
+    flex-direction: row;
+    gap: clamp(40px, 5vw, 120px);
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .team-column {
+    width: 50%;
+    gap: clamp(40px, 8vw, 120px);
+  }
+
+  .left-column {
+    padding-left: clamp(20px, 8vw, 120px);
+  }
+
+  .right-column {
+    padding-top: clamp(40px, 7vh, 108.99px);
+    padding-right: clamp(20px, 8vw, 120px);
+  }
+
+  /* Responsive team cards */
+  .team-card {
+    position: absolute;
+    padding: clamp(16px, 1.5vw, 24px);
+    width: clamp(300px, 35vw, 544px);
+    max-width: 90%;
+  }
+
+  /* Responsive positioning using viewport units */
+  .accounts-team-card {
+    left: clamp(20px, 8vw, 120px);
+    top: clamp(100px, 15vh, 1274.71px);
+    height: auto;
+    min-height: fit-content;
+  }
+
+  .strategy-team-card {
+    left: clamp(20px, 8vw, 120px);
+    top: clamp(250px, 25vh, 1631.71px);
+    height: auto;
+  }
+
+  .tech-team-card {
+    left: clamp(20px, 8vw, 120px);
+    top: clamp(400px, 40vh, 1937.71px);
+    height: auto;
+  }
+
+  .leadership-team-card {
+    right: clamp(20px, 8vw, 120px);
+    top: clamp(150px, 18vh, 1383.71px);
+    height: auto;
+    left: auto !important; /* Override left positioning */
+  }
+
+  .creative-team-card {
+    right: clamp(20px, 8vw, 120px);
+    top: clamp(300px, 30vh, 1723.71px);
+    height: auto;
+    left: auto !important;
+  }
+
+  .media-team-card {
+    right: clamp(20px, 8vw, 120px);
+    top: clamp(450px, 45vh, 2046.71px);
+    height: auto;
+    left: auto !important;
+  }
+
+  /* Responsive content widths */
+  .team-card-content {
+    width: 100%;
+    max-width: clamp(280px, 30vw, 504px);
+  }
+
+  .team-title-row {
+    width: 100%;
+    height: auto;
+    min-height: clamp(28px, 3vh, 34px);
+  }
+
+  .team-title {
+    width: 100%;
+    font-size: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .team-description {
+    width: 100%;
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    line-height: clamp(1.2, 1.4, 1.5);
+    height: auto !important; /* Remove fixed heights */
+    min-height: fit-content;
+  }
+
+  /* Remove all fixed description heights */
+  .accounts-team-card .team-description,
+  .strategy-team-card .team-description,
+  .tech-team-card .team-description,
+  .leadership-team-card .team-description,
+  .creative-team-card .team-description,
+  .media-team-card .team-description {
+    height: auto !important;
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1440px) {
+
+  .team-section {
+    width: 1440px;
+    height: 2999px;
+  }
+
+
+  .vertical-line {
+    height: 772px;
+    left: 719px;
+    top: 1228px;
+  }
+
+  .line-group {
+    width: 341px;
+    height: 28px;
+  }
+
+  .line-group-1 { left: 378px; top: 1214.71px; }
+  .line-group-2 { left: 378px; top: 1571.71px; }
+  .line-group-3 { left: 378px; top: 1877.71px; }
+  .line-group-4 { left: 719px; top: 1323.71px; }
+  .line-group-5 { left: 719px; top: 1663.71px; }
+  .line-group-6 { left: 719px; top: 1986.71px; }
+
+  .team-card {
+    width: 544px;
+    padding: 16px 16px 16px 24px;
+  }
+
+  .accounts-team-card { left: 120px; top: 1274.71px; }
+  .strategy-team-card { left: 120px; top: 1631.71px; }
+  .tech-team-card { left: 120px; top: 1937.71px; }
+  .leadership-team-card { left: 776px; top: 1383.71px; }
+  .creative-team-card { left: 776px; top: 1723.71px; }
+  .media-team-card { left: 776px; top: 2046.71px; }
+
+  .team-card-content { width: 504px; }
+  .team-title { font-size: 32px; }
+  .team-description { font-size: 16px; line-height: 105%; }
+}
+
+   @media (min-width: 1440px) {
+    .team-section {
+      @apply w-full max-w-[1440px];
+    }
+  }
+}
+
+
+@media (max-width: 1200px) {
+  .methodology-card {
+    @apply rounded-2xl border-none p-0;
+    min-height: 320px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .methodology-card .method-card-image {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+
+  .methodology-card .method-card-image img {
+    opacity: 0.55;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
+  .methodology-card .method-card-text {
+    position: relative;
+    z-index: 20;
+    padding: 24px;
+    color: var(--color-card-foreground);
+  }
+
+  .methodology-card .method-card-text p {
+    max-width: 100%;
+  }
+}
