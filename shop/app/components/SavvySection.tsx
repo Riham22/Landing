@@ -30,7 +30,7 @@ const SavvySection = () => {
 
   return (
     <section className="w-full py-[32px] md:py-[48px] lg:py-[56px] px-[24px] md:px-[32px] lg:px-[120px] border-b border-white/10">
-      <div className="w-full max-w-full lg:max-w-[1200px] mx-auto">
+      <div className="w-full max-w-full   mx-auto">
         <div className="flex items-center gap-[12px] mb-8 lg:mb-16">
           <div className="w-[24px] md:w-[28px] lg:w-[33px] h-[24px] md:h-[28px] lg:h-[32px] rounded-full bg-[#FFE70B] shrink-0" />
           <h2 className="text-[28px] md:text-[32px] lg:text-[36px] font-bold leading-[105%]">

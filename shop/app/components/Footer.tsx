@@ -23,7 +23,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-background pt-[40px] md:pt-[64px] lg:pt-[96px] pb-[80px] md:pb-[100px] lg:pb-[140px] px-[24px] md:px-[32px] lg:px-[120px] relative overflow-hidden text-center">
+    <footer className="bg-background pt-[40px] md:pt-[64px] lg:pt-[96px] pb-[80px] md:pb-[100px] lg:pb-[140px] px-[24px] md:px-[32px] lg:px-[120px] relative overflow-hidden ">
       <div className="relative mx-auto z-10 w-full max-w-full md:max-w-[1152px]">
          <div className="flex flex-col lg:flex-row gap-[24px] md:gap-8 lg:gap-8 mb-[24px] md:mb-12 lg:mb-14">
            <div className="flex-1  ">
@@ -121,8 +121,8 @@ const Footer = () => {
         </h2>
       </div>
 
-       <div style={{ position: 'absolute', top: 575,   transform: 'rotate(0deg)', opacity: 1, width: 312, height: 20 }} className="pointer-events-none z-0 block lg:hidden mx-auto">
-        <h2 className="mx-auto font-logo text-[20px] font-bold leading-[20px] text-foreground opacity-100" style={{ width: 312, height: 20 }}>
+       <div style={{ position: 'absolute', top: 575,   transform: 'rotate(0deg)', opacity: 1, width: 312, height: 20 }} className="pointer-events-none z-0 block lg:hidden ">
+        <h2 className=" font-logo text-[20px] font-bold leading-[20px] text-foreground opacity-100" style={{ width: 312, height: 20 }}>
           MKYCOMM
         </h2>
       </div>
