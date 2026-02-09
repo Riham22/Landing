@@ -34,7 +34,7 @@ const Footer = () => {
               
               <span className="absolute bottom-1 md:bottom-2 ml-1 w-[8px] md:w-[10px] lg:w-[11.62px] h-[8px] md:h-[10px] lg:h-[11.62px] rounded-full" style={{ background: '#FFE70B' }} />
              <div style={{ position: 'absolute', top: 34, left: 317, transform: 'rotate(17.33deg)' }} className="hidden lg:block">
-        <Image src="/artboard.png" alt="artboard" width={231.0489} height={144.40555} />
+        <Image src="/artboard.png" alt="artboard" width={231.0489} height={144.40555} className='d-inline' />
       </div></div>
             <p className="text-[16px] md:text-[20px] text-muted-foreground leading-[150%] max-w-[466.706px] p-0">
               MKYCOMM Where strategic brilliance meets creative force. Elevating brands with unmatched precision and insight.
