@@ -29,35 +29,36 @@ const SavvySection = () => {
   const router = useRouter();
 
   return (
-    <section className="w-full py-[32px] md:py-[48px] lg:py-[56px] px-[24px] md:px-[32px] lg:px-[120px] border-b border-white/10">
-      <div className="w-full max-w-full   mx-auto">
-        <div className="flex items-center gap-[12px] mb-8 lg:mb-16">
-          <div className="w-[24px] md:w-[28px] lg:w-[33px] h-[24px] md:h-[28px] lg:h-[32px] rounded-full bg-[#FFE70B] shrink-0" />
-          <h2 className="text-[28px] md:text-[32px] lg:text-[36px] font-bold leading-[105%]">
+    <section className="w-full py-[32px] md:py-[48px] lg:py-[56px] px-[24px] md:px-[32px] lg:px-[120px]">
+      <div className="w-full max-w-[1152px] mx-auto">
+        {/* Header Section */}
+        <div className="flex items-center gap-[12px] mb-8 lg:mb-[88px]">
+          <div className="w-[24px] md:w-[28px] lg:w-[33px] h-[24px] md:h-[28px] lg:h-[32px] rounded-full bg-primary shrink-0" />
+          <h2 className="text-[24px] md:text-[32px] lg:text-[36px] font-bold leading-[105%] text-foreground">
             Our Savvy
           </h2>
         </div>
 
-        <div className="flex flex-col gap-[32px]">
+        {/* Services List */}
+        <div className="flex flex-col gap-0">
           {services.map((service, index) => (
             <div
               key={index}
-              // onClick={() => router.push('/service-temp')}
-              className="service-row cursor-pointer w-full flex flex-col lg:flex-row gap-6 lg:gap-[32px] pb-6 lg:pb-[24px]"
+              className="service-row cursor-pointer w-full flex flex-col lg:flex-row gap-6 lg:gap-[32px] py-6 lg:py-[24px] pb-6 lg:pb-[24px] border-b border-muted-foreground/50"
             >
-
-              <div className="flex-1 max-w-full lg:max-w-[530px] flex flex-col justify-center gap-2 order-last lg:order-first">
+              {/* Content Section */}
+              <div className="flex-1 max-w-full lg:max-w-[530px] flex flex-col justify-end gap-2 order-last lg:order-first">
                 <h3 className="text-[18px] md:text-[22px] lg:text-[24px] font-medium leading-[105%] text-foreground">
                   {service.title}
                 </h3>
-                <p className="text-[14px] md:text-[15px] lg:text-[16px] text-muted-foreground leading-[150%] py-[8px]">
+                <p className="text-[12px] md:text-[14px] lg:text-[12px] text-muted-foreground leading-[150%] py-[8px]">
                   {service.description}
                 </p>
               </div>
 
-
-              <div className="flex-1 w-full lg:max-w-[638px] p-0 lg:p-[24px] relative rounded-[12px] overflow-hidden order-first lg:order-last">
-                <div className="relative w-full h-[150px] md:h-[150px] lg:h-[150px] rounded-[12px] overflow-hidden min-h-[150px]">
+              {/* Image Section */}
+              <div className="w-full lg:max-w-[638px] flex-1 order-first lg:order-last">
+                <div className="relative w-full h-[150px] rounded-[12px] overflow-hidden min-h-[150px]">
                   <Image
                     src={service.image}
                     alt={service.title}
