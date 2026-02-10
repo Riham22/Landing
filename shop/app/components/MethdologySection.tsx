@@ -45,12 +45,12 @@ const MethodologySection = () => {
                 </p>
               </div>
 
-              <div className="method-card-image absolute inset-0 lg:relative lg:inset-auto flex-1 min-h-[250px] lg:min-h-[400px] rounded-2xl overflow-hidden">
+              <div className="method-card-image absolute inset-0 lg:relative lg:inset-auto flex-1 min-h-[250px] lg:min-h-[400px] rounded-2xl overflow-hidden ">
                 <Image
                   src={method.image}
                   alt={method.title}
                   fill
-                  className="contrast-50 object-cover opacity-60 lg:opacity-100  lg:contrast-100"
+                  className="contrast-50 bg-black object-cover opacity-100 sm:opacity-100  md:opacity-100  lg:contrast-100"
                 />
               </div>
             </div>

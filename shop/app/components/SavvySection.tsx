@@ -29,10 +29,10 @@ const SavvySection = () => {
   const router = useRouter();
 
   return (
-    <section className="w-full py-[32px] md:py-[48px] lg:py-[56px] px-[24px] md:px-[32px] lg:px-[120px]">
-      <div className="w-full max-w-[1152px] mx-auto">
+    <section className="section-padding w-full py-[32px] md:py-[48px] lg:py-[56px] px-[24px] md:px-[32px] lg:px-[120px]">
+      <div className="w-full   mx-auto">
         {/* Header Section */}
-        <div className="flex items-center gap-[12px] mb-8 lg:mb-[88px]">
+        <div className="flex items-center gap-[12px]  ">
           <div className="w-[24px] md:w-[28px] lg:w-[33px] h-[24px] md:h-[28px] lg:h-[32px] rounded-full bg-primary shrink-0" />
           <h2 className="text-[24px] md:text-[32px] lg:text-[36px] font-bold leading-[105%] text-foreground">
             Our Savvy
@@ -40,14 +40,14 @@ const SavvySection = () => {
         </div>
 
         {/* Services List */}
-        <div className="flex flex-col gap-0">
+        <div className="flex flex-col gap-0  my-2">
           {services.map((service, index) => (
             <div
               key={index}
-              className="service-row cursor-pointer w-full flex flex-col lg:flex-row gap-6 lg:gap-[32px] py-6 lg:py-[24px] pb-6 lg:pb-[24px] border-b border-muted-foreground/50"
+              className="service-row cursor-pointer w-full flex flex-col lg:flex-row gap-6 lg:gap-[32px] py-6 lg:py-[24px]     border-b border-muted-foreground/50"
             >
               {/* Content Section */}
-              <div className="flex-1 max-w-full lg:max-w-[530px] flex flex-col justify-end gap-2 order-last lg:order-first">
+              <div className="flex-1 max-w-full lg:max-w-[530px] flex flex-col justify-start align-start gap-2 order-last lg:order-first">
                 <h3 className="text-[18px] md:text-[22px] lg:text-[24px] font-medium leading-[105%] text-foreground">
                   {service.title}
                 </h3>
@@ -57,16 +57,16 @@ const SavvySection = () => {
               </div>
 
               {/* Image Section */}
-              <div className="w-full lg:max-w-[638px] flex-1 order-first lg:order-last">
-                <div className="relative w-full h-[150px] rounded-[12px] overflow-hidden min-h-[150px]">
+              <div className="w-full lg:max-w-1/2 flex-1 order-first lg:order-last">
+                <div className="relative w-full h-full rounded-[12px] overflow-hidden min-h-[150px]">
                   <Image
                     src={service.image}
                     alt={service.title}
                     fill
                     loading="eager"
                     priority
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 638px"
+                    className="object-cover border-radius-12"
+                    sizes="(max-width: 770px) 100vw, 63px"
                   />
                 </div>
               </div>
