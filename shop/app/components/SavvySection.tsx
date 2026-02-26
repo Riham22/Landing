@@ -1,37 +1,42 @@
 'use client';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+
 
 const services = [
   {
     title: 'Branding Development & Management',
     description: 'We are the gurus of powerful brands! Your brand is an experience and our branding services go beyond aesthetics.',
-    image: '/5.jpeg',
+    image: '/1.png',
+    path: '/branding'
   },
   {
     title: 'Integrated Marketing Communications Management',
     description: 'We are the leaders of communication! Your brand\'s success relies on an integrated communication strategy. We deliver full-scope plans, merging digital media, traditional advertising, and public relations to effectively tell your story and reach your target audience.',
-    image: '/3.jpeg',
+    image: '/2.png',
+    path: '/marketing'
   },
   {
     title: 'Reputation & Public Opinion Management',
     description: 'We are the gurus of powerful brands! Your brand is an experience, not just aesthetics. We develop a brand identity that reflects your values, delivering the best experience for your audience. We craft your story, ensuring successful impact from initial development onward.',
-    image: '/2.jpeg',
+    image: '/3.png',
+    path: '/reputation'
   },
   {
     title: 'Web Design & Development',
     description: 'We are the architects of the site! We build custom-coded websites that load fast, feel seamless, and move your brand forward. Designed with purpose, our sites are user-friendly, brand-aligned, and optimized for performance. Secure, scalable, and built to drive results.',
-    image: '/4.jpeg',
+    image: '/4.png',
+    path:'/design'
   },
 ];
 
 const SavvySection = () => {
-  const router = useRouter();
 
+  
   return (
-    <section className="section-padding w-full py-[32px] md:py-[48px] lg:py-[56px] px-[24px] md:px-[32px] lg:px-[120px]">
+    <section className="section-padding    ">
       <div className="w-full   mx-auto">
-        {/* Header Section */}
+
         <div className="flex items-center gap-[12px]  ">
           <div className="w-[24px] md:w-[28px] lg:w-[33px] h-[24px] md:h-[28px] lg:h-[32px] rounded-full bg-primary shrink-0" />
           <h2 className="text-[24px] md:text-[32px] lg:text-[36px] font-bold leading-[105%] text-foreground">
@@ -39,14 +44,18 @@ const SavvySection = () => {
           </h2>
         </div>
 
-        {/* Services List */}
+
         <div className="flex flex-col gap-0  my-2">
           {services.map((service, index) => (
-            <div
+            <Link
+            key={index}
+            href= {`/pages/savvy/${service.path}`}
+            >
+               <div
               key={index}
               className="service-row cursor-pointer w-full flex flex-col lg:flex-row gap-6 lg:gap-[32px] py-6 lg:py-[24px]     border-b border-muted-foreground/50"
             >
-              {/* Content Section */}
+
               <div className="flex-1 max-w-full lg:max-w-[530px] flex flex-col justify-start align-start gap-2 order-last lg:order-first">
                 <h3 className="text-[18px] md:text-[22px] lg:text-[24px] font-medium leading-[105%] text-foreground">
                   {service.title}
@@ -56,21 +65,21 @@ const SavvySection = () => {
                 </p>
               </div>
 
-              {/* Image Section */}
-              <div className="w-full lg:max-w-1/2 flex-1 order-first lg:order-last">
-                <div className="relative w-full h-full rounded-[12px] overflow-hidden min-h-[150px]">
+
+              <div className="w-full lg:max-w-1/2 flex-1 order-first lg:order-last  rounded-[12px] overflow-hidden ">
+                <div className="relative w-full h-full min-h-[150px]">
                   <Image
                     src={service.image}
                     alt={service.title}
                     fill
                     loading="eager"
                     priority
-                    className="object-cover border-radius-12"
-                    sizes="(max-width: 770px) 100vw, 63px"
-                  />
+                    className="object-cover "
+                   />
                 </div>
               </div>
-            </div>
+            </div></Link>
+         
           ))}
         </div>
       </div>

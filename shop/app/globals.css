@@ -91,7 +91,7 @@
   }
 
   .section-padding {
-    @apply py-14 px-20;
+    @apply py-14 px-40;
   }
 
   .accent-dot, 
@@ -116,7 +116,7 @@
     @apply bg-card rounded-2xl p-4 pl-6;
   }
 
-  /* ===== Team Section — Mobile (390px Figma) ===== */
+
   .team-section {
     display: flex;
     flex-direction: row;
@@ -168,7 +168,7 @@
     border-left: 1px solid hsl(var(--foreground));
   }
 
-  /* Card wrapper items */
+
   .team-item {
     display: flex;
     flex-direction: column;
@@ -185,7 +185,7 @@
     align-items: flex-start;
   }
 
-  /* Connectors — left side */
+
   .team-connector-left {
     width: 80px;
     height: 10px;
@@ -297,7 +297,7 @@
     align-self: stretch;
   }
 
-  /* ===== Tablet (≥ 768px) — same layout, cards widen ===== */
+
   @media (min-width: 768px) {
     .team-section {
       max-width: 100%;
@@ -369,7 +369,7 @@
     }
   }
 
-  /* ===== Desktop (≥ 1024px) ===== */
+
   @media (min-width: 1024px) {
     .team-section {
       max-width: 1440px;
@@ -428,7 +428,7 @@
     }
   }
 
-  /* ===== XL Desktop (≥ 1440px) ===== */
+
   @media (min-width: 1440px) {
     .team-section {
       padding: 0 120px 60px;
@@ -494,7 +494,8 @@
     position: relative;
     z-index: 10;
     padding: 24px;
-    color: var(--color-card-foreground);
+    /* color: var(--color-card-foreground); */
+    color:white
   }
 
   .methodology-card .method-card-text p {

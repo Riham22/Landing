@@ -78,10 +78,10 @@ export default function TeamSection() {
         ))}
       </div>
 
-      {/* Center Vertical Line */}
+
       <div className="team-center-line" />
 
-      {/* Right Column */}
+
       <div className="team-col team-col-right">
         {rightTeams.map((team) => (
           <div key={team.name} className="team-item team-item-right">
